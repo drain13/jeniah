@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Love Letter 💜</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 200vh;
+            background: linear-gradient(135deg, #f3e8ff 0%, #d7b9f4 50%, #a855f7 100%);
+            background-attachment: fixed;
+            font-family: 'Georgia', serif;
+            color: #581c87;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* FLOATING GIFs */
+        .floating-gif {
+            position: fixed !important;
+            pointer-events: none;
+            z-index: 500 !important;
+            animation: floatAround 20s linear infinite;
+            opacity: 0.9;
+        }
+
+        .floating-gif.small { width: 40px; height: 40px; }
+        .floating-gif.medium { width: 55px; height: 55px; }
+        .floating-gif.large { width: 70px; height: 70px; }
+
+        @keyframes floatAround {
+            0% { transform: translate(-50px, -50px) rotate(0deg) scale(1); }
+            12.5% { transform: translate(calc(100vw - 100px), -50px) rotate(90deg) scale(1.1); }
+            25% { transform: translate(calc(100vw - 100px), calc(100vh - 100px)) rotate(180deg) scale(0.9); }
+            37.5% { transform: translate(-50px, calc(100vh - 100px)) rotate(270deg) scale(1.1); }
+            50% { transform: translate(-50px, -50px) rotate(360deg) scale(1); }
+            62.5% { transform: translate(calc(50vw), calc(50vh)) rotate(450deg) scale(1.05); }
+            75% { transform: translate(calc(100vw - 150px), calc(30vh)) rotate(540deg) scale(0.95); }
+            87.5% { transform: translate(calc(20vw), calc(100vh - 150px)) rotate(630deg) scale(1.1); }
+            100% { transform: translate(-50px, -50px) rotate(720deg) scale(1); }
+        }
+
+        .floating-gif:nth-of-type(1) { animation-delay: 0s; }
+        .floating-gif:nth-of-type(2) { animation-delay: -2s; }
+        .floating-gif:nth-of-type(3) { animation-delay: -4s; }
+        .floating-gif:nth-of-type(4) { animation-delay: -6s; }
+        .floating-gif:nth-of-type(5) { animation-delay: -8s; }
+        .floating-gif:nth-of-type(6) { animation-delay: -10s; }
+        .floating-gif:nth-of-type(7) { animation-delay: -12s; }
+        .floating-gif:nth-of-type(8) { animation-delay: -14s; }
+        .floating-gif:nth-of-type(9) { animation-delay: -16s; }
+        .floating-gif:nth-of-type(10) { animation-delay: -1.5s; }
+        .floating-gif:nth-of-type(11) { animation-delay: -3.5s; }
+        .floating-gif:nth-of-type(12) { animation-delay: -5.5s; }
+
+        /* PICTURES - FIXED TO SCREEN */
+        .profile-pic-left {
+            position: fixed !important;
+            left: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #c084fc;
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1200;
+        }
+
+        .profile-pic-right {
+            position: fixed !important;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #c084fc;
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1200;
+        }
+
+        .profile-pic-left:hover,
+        .profile-pic-right:hover {
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 20px 50px rgba(168, 85, 247, 0.6);
+        }
+
+        .profile-pic-left:active,
+        .profile-pic-right:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .letter-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 100px 20px;
+            position: relative;
+            z-index: 800;
+        }
+
+        .letter {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(168, 85, 247, 0.3);
+            border: 3px solid #c084fc;
+            position: relative;
+            animation: unfold 1s ease-out;
+            z-index: 800;
+        }
+
+        @keyframes unfold {
+            0% { transform: scale(0.8) rotateY(90deg); opacity: 0; }
+            100% { transform: scale(1) rotateY(0); opacity: 1; }
+        }
+
+        .hearts {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 2em;
+            animation: sparkle 2s ease-in-out infinite;
+            z-index: 900;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(10deg); }
+        }
+
+        .letter h1 {
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            color: #7c3aed;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .letter p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .signature {
+            margin-top: 40px;
+            text-align: right;
+            font-size: 1.4em;
+            font-style: italic;
+        }
+
+        .heart-explosion {
+            position: fixed;
+            pointer-events: none;
+            z-index: 3000;
+            font-size: 24px;
+            animation: heartPop 1s ease-out forwards;
+        }
+
+        @keyframes heartPop {
+            0% { opacity: 1; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.5) rotate(180deg); }
+            100% { opacity: 0; transform: scale(0) rotate(720deg); }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            body { padding: 15px; }
+            .profile-pic-left,
+            .profile-pic-right {
+                position: fixed;
+                width: 100px;
+                height: 100px;
+                left: 10px;
+                right: auto;
+                top: 60%;
+            }
+            .profile-pic-right {
+                left: 50%;
+                transform: translateY(-50%) translateX(120%);
+            }
+            .letter-container { padding: 60px 20px; }
+            .letter { padding: 30px 25px; }
+            .letter h1 { font-size: 1.8em; }
+            .letter p { font-size: 1.1em; }
+            .back-link { top: 15px; left: 15px; padding: 10px 20px; font-size: 0.9em; }
+            .floating-gif.small { width: 30px; height: 30px; }
+            .floating-gif.medium { width: 40px; height: 40px; }
+            .floating-gif.large { width: 50px; height: 50px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 12 FLOATING GIFs -->
+    <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWxhdGNhZHo4MXprejlicnNoZHlmeDdybnJwZGt1YnNkeGl1bHd2ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3ofT5ySFXZ01oJ7aoM/giphy.gif" class="floating-gif medium" alt="cute heart">
+    <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3MjAyMm9jcGR2Z2l4MXUxaGc5cWY5MzY4N3VqMmR2ZjMyMmN3bGk2aiZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/l49FdEYIOJn1ccXzq/giphy.gif" class="floating-gif small" alt="cute heart">
+    <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cnZrN3IybHB6cjA4NzcwMjZncWdpYmZoMDMyMmZ3azlnbGluazEzeCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/26FLdmIp6wJr91JAI/giphy.gif" class="floating-gif large" alt="cute heart">
+    <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cnZrN3IybHB6cjA4NzcwMjZncWdpYmZoMDMyMmZ3azlnbGluazEzeCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/HJZblxmxHb7CbZtmNy/giphy.gif" class="floating-gif medium" alt="cute heart">
+    <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cnZrN3IybHB6cjA4NzcwMjZncWdpYmZoMDMyMmZ3azlnbGluazEzeCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/GrB9uThYsoU3C/giphy.gif" class="floating-gif small" alt="cute heart">
+    <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cnZrN3IybHB6cjA4NzcwMjZncWdpYmZoMDMyMmZ3azlnbGluazEzeCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/2NXRTP0euUQ5q/giphy.gif" class="floating-gif large" alt="cute heart">
+    <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3azQxOHkzeDlveDExMTBrbGdpdW90MTIyMDl3YTk5NjJuY2VvbTl6diZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/fkdZ1SCOV4FDW/giphy.gif" class="floating-gif medium" alt="cute heart">
+    <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cW5nMnJqcW54czAzajhwcWp6cTh6b2JyeGd4NWhzbWswNGZpNmpxZiZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/IYf307vRja6e4/giphy.gif" class="floating-gif small" alt="cute heart">
+    <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cnZrN3IybHB6cjA4NzcwMjZncWdpYmZoMDMyMmZ3azlnbGluazEzeCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/YxKXWOhTSq8I14NKEn/giphy.gif" class="floating-gif large" alt="cute heart">
+    <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cnZrN3IybHB6cjA4NzcwMjZncWdpYmZoMDMyMmZ3azlnbGluazEzeCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/4bjBAVvNVBDt1DPgGe/giphy.gif" class="floating-gif medium" alt="cute heart">
+    <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3azQxOHkzeDlveDExMTBrbGdpdW90MTIyMDl3YTk5NjJuY2VvbTl6diZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/46zn6gzT8J6Npss1Uc/giphy.gif" class="floating-gif small" alt="cute heart">
+    <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3azQxOHkzeDlveDExMTBrbGdpdW90MTIyMDl3YTk5NjJuY2VvbTl6diZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/3oEduH22FNY0FxuOpG/giphy.gif" class="floating-gif large" alt="cute heart">
+
+    <!-- FIXED LEFT PICTURE -->
+    <img src="jen.jpg" 
+         alt="💜" class="profile-pic-left" onclick="createHeartExplosion(event)">
+
+    <!-- FIXED RIGHT PICTURE -->
+    <img src="jen2.jpg" 
+         alt="💜" class="profile-pic-right" onclick="createHeartExplosion(event)">
+
+    
+    <!-- LETTER SCROLLS UNDER FIXED PICTURES -->
+    <div class="letter-container">
+        <div class="letter">
+            <div class="hearts">💜💜💜</div>
+            <h1>Chapter 3: For Us</h1>
+            <p>1-29-26 <br>Book 1<br>Chapter 3, Page 1</p>
+            <p>Even after being with you, talking with you, bonding with you for the past 3 months or 5 rather; Everything still feels new. There's no kind of feeling that "Here we go again", "I know this one", because with you, anything can be a new experience. I love the way we are perfect for each other—though we're still at the beginning of our whole story. I love doing things with you. I want to keep doing things with you. I could never ask for something more. Nothing can be you. No one.</p>
+            <p>This chapter is for us, baby. Since the day we became together officially I started to rely on you, because I know that you know what's the best. We're this strong and growing because of you. You are the one who holds us upon and the one who makes everything great. I love you for the way you care about me so much. I love you for the way you scold me when i dont listen to you. I love you for the way you are, Jeniah. I love you because it is you.</p>
+            <p>Purple became the best color possible to exist because of you. Purple has never been the same after you. Because of you when I see something that is purple, the first thing that comes to my mind was "Jeniah would definitely love this". It's always you and will always will.</p>
+            <p>You're the purple in my life. <br>I love you so much my Jeniah. <br>Happy 3rd month of us.</p>
+            <div class="signature">
+               Forever yours,<br>
+               Your Babyy
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createHeartExplosion(event) {
+            const hearts = ['💖', '💕', '💗', '💓', '💞', '💝', '✨', '💜'];
+            for (let i = 0; i < 12; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-explosion';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = (event.clientX + (Math.random() - 0.5) * 150) + 'px';
+                heart.style.top = (event.clientY + (Math.random() - 0.5) * 150) + 'px';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1200);
+            }
+        }
+    </script>
+</body>
+</html>
